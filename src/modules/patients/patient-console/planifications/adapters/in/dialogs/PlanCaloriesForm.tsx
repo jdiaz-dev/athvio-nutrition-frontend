@@ -1,23 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import {
-  Box,
-  Card,
-  CardContent,
-  CardHeader,
-  Collapse,
-  Divider,
-  FormControl,
-  Grid,
-  IconButton,
-  InputAdornment,
-  InputLabel,
-  MenuItem,
-  Select,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import React, { useEffect } from 'react';
+import { Card, CardContent, CardHeader, Stack, Typography } from '@mui/material';
 import * as PlanificationSlice from 'src/modules/patients/patient-console/planifications/adapters/in/slicers/PlanificationSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { ReduxStates } from 'src/shared/types/types';
@@ -35,7 +17,6 @@ enum FomulaAutors {
 export default function PlanCaloriesForm({ selectedFormulaGroup }: { selectedFormulaGroup: FormulaGroup | null }) {
   const dispatch = useDispatch();
   const planificationState = useSelector((state: ReduxStates) => state.planifications.planification) as PlanificationBody;
-  const [openPatient, setOpenPatient] = useState(true);
 
   useEffect(() => {
     const coefficentAndConstants = selectedFormulaGroup?.cases.find((c) => c.case === planificationState.patientInformation.gender) as Case;
@@ -71,20 +52,6 @@ export default function PlanCaloriesForm({ selectedFormulaGroup }: { selectedFor
       <CardHeader title="Calorías del plan" />
       <CardContent>
         <Stack spacing={2}>
-          <Stack direction="row" alignItems="center" justifyContent="space-between">
-            <Typography variant="subtitle2">Ver datos del paciente</Typography>
-            <IconButton size="small" onClick={() => setOpenPatient((o) => !o)}>
-              <ExpandMoreIcon
-                sx={{
-                  transform: openPatient ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform .2s',
-                }}
-              />
-            </IconButton>
-          </Stack>
-
-          <Divider />
-
           <Typography variant="body2">
             Gasto Energético Basal (GEB): <b>{planificationState.configuredMacros.basalEnergyRate} kcal</b>
           </Typography>
