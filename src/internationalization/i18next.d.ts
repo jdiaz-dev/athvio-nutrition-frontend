@@ -94,6 +94,7 @@ declare module 'i18next' {
           };
           titles: {
             mealTag: string;
+            time: string;
             addFodd: string;
             cookingInstructions: string;
             importMeal: string;

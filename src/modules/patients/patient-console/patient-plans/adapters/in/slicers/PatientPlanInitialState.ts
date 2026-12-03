@@ -1,5 +1,5 @@
 import { PatientPlanInitialState } from 'src/modules/patients/patient-console/patient-plans/adapters/out/patientPlan.types';
-import { defaultMealTagKey } from 'src/shared/Consts';
+import { defaultMealTagKey, defaultMealTime } from 'src/shared/Consts';
 import dayjs from 'dayjs';
 
 export const patientPlanInitialState: PatientPlanInitialState = {
@@ -14,6 +14,7 @@ export const patientPlanInitialState: PatientPlanInitialState = {
   mealBasicInfo: {
     position: 0,
     mealTag: defaultMealTagKey,
+    time: defaultMealTime,
     name: 'Nombre de la comida',
   },
   mealList: [],

@@ -27,6 +27,7 @@ export const PROGRAM_PLAN_MEALS_CRUD = gql`
           uuid
           position
           mealTag
+          time
           name
           image
           ingredientDetails {
@@ -129,6 +130,7 @@ export const PROGRAM_PLAN_MEALS_CRUD = gql`
           uuid
           position
           mealTag
+          time
           name
           image
           ingredientDetails {
@@ -231,6 +233,7 @@ export const PROGRAM_PLAN_MEALS_CRUD = gql`
           uuid
           position
           mealTag
+          time
           name
           image
           ingredientDetails {

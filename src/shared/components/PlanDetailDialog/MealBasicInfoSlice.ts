@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { MealBasicInfo } from 'src/shared/components/PlanDetailDialog/Meal.types';
-import { MealImageSources } from 'src/shared/Consts';
+import { defaultMealTime, MealImageSources } from 'src/shared/Consts';
 
 export const mealBasicInfoSlice = (sliceName: string, initialState: MealBasicInfo) => {
   return createSlice({
@@ -9,6 +9,7 @@ export const mealBasicInfoSlice = (sliceName: string, initialState: MealBasicInf
     reducers: {
       acceptNewMealBasicInfo: (state, action: PayloadAction<MealBasicInfo>) => {
         state.mealTag = action.payload.mealTag;
+        state.time = action.payload.time || defaultMealTime;
         state.name = action.payload.name;
         state.position = action.payload.position;
         if (action.payload.image) state.image = action.payload.image;
@@ -17,6 +18,10 @@ export const mealBasicInfoSlice = (sliceName: string, initialState: MealBasicInf
       },
       renameMealTag: (state, action: PayloadAction<string>) => {
         state.mealTag = action.payload;
+        return state;
+      },
+      changeTime: (state, action: PayloadAction<string>) => {
+        state.time = action.payload;
         return state;
       },
       changeName: (state, action: PayloadAction<string>) => {

@@ -20,6 +20,7 @@ export const CREATE_PROGRAM_PLAN = gql`
           uuid
           position
           mealTag
+          time
           name
           image
           ingredientDetails {
@@ -127,6 +128,7 @@ export const UPDATE_PLAN_ASSIGNED_WEKK_DAY = gql`
           uuid
           position
           mealTag
+          time
           name
           image
           ingredientDetails {
@@ -234,6 +236,7 @@ export const DUPLICATE_PROGRAM_PLAN = gql`
           uuid
           position
           mealTag
+          time
           name
           image
           ingredientDetails {
@@ -341,6 +344,7 @@ export const DELETE_PROGRAM_PLAN = gql`
           uuid
           position
           mealTag
+          time
           name
           ingredientDetails {
             ingredientType

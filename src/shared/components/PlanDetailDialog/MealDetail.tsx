@@ -21,6 +21,7 @@ import { useMealListSlicers } from 'src/shared/hooks/useMealListSlicers';
 import ImportMealDialog from 'src/shared/components/ImportMealDialog/ImportMealDialog';
 import { useMealsStates } from 'src/shared/components/PlanDetailDialog/useMealsStates';
 import MealTagSelector from 'src/shared/components/PlanDetailDialog/MealTagSelector';
+import MealTimePicker from 'src/shared/components/PlanDetailDialog/MealTimePicker';
 import { useTranslation } from 'react-i18next';
 import { generateTemporalId } from 'src/shared/helpers/functions';
 import { Box } from '@mui/system';
@@ -42,7 +43,7 @@ const cardStyles = makeStyles()(() => {
   };
 });
 
-function MealDetail({ meal: { position, mealTag, name, image, ...mealDetails } }: { meal: MealWithStatus }) {
+function MealDetail({ meal: { position, mealTag, time, name, image, ...mealDetails } }: { meal: MealWithStatus }) {
   const { t } = useTranslation();
   const { classes } = cardStyles();
   const currentModuleContext = useContext(CurrentModuleContext);
@@ -67,7 +68,7 @@ function MealDetail({ meal: { position, mealTag, name, image, ...mealDetails } }
     setAnchorEl(null);
   };
   const componentClickedHandler = () => {
-    dispatch(acceptNewMealBasicInfo({ position, mealTag, name, image }));
+    dispatch(acceptNewMealBasicInfo({ position, mealTag, time, name, image }));
     dispatch(acceptNewMealDetail(mealDetails));
   };
   const updateMealHandler = async () => {
@@ -121,6 +122,7 @@ function MealDetail({ meal: { position, mealTag, name, image, ...mealDetails } }
 
   const _meal = () => (mealContainerTouched ? mealDetailsState : mealDetails);
   const _mealTag = () => (mealContainerTouched ? mealBasicInfoState.mealTag : mealTag);
+  const _mealTime = () => (mealContainerTouched ? mealBasicInfoState.time : time);
   const _mealName = () => (mealContainerTouched ? mealBasicInfoState.name : name);
   const _mealImage = () => (mealContainerTouched ? mealBasicInfoState.image : image);
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: mealDetails.uuid });
@@ -155,6 +157,7 @@ function MealDetail({ meal: { position, mealTag, name, image, ...mealDetails } }
         >
           <Grid container spacing={1}>
             <Grid item xs={10} style={{ display: 'flex' }}>
+              <MealTimePicker time={_mealTime()} setMealContainerTouched={setMealContainerTouched} />
               <MealTagSelector mealTag={_mealTag()} setMealContainerTouched={setMealContainerTouched} />
               <MealName name={_mealName()} mealContainerTouched={mealContainerTouched} />
             </Grid>

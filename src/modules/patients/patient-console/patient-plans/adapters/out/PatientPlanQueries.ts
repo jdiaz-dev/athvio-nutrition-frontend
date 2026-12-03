@@ -10,6 +10,7 @@ export const CREATE_CLIENT_PLAN = gql`
         uuid
         position
         mealTag
+        time
         name
         image
         ingredientDetails {
@@ -128,6 +129,7 @@ export const GET_CLIENT_PLANS_SCREEN = gql`
         uuid
         position
         mealTag
+        time
         name
         image
         ingredientDetails {
@@ -224,6 +226,7 @@ export const UPDATE_CLIENT_PLAN = gql`
         uuid
         position
         mealTag
+        time
         name
         image
         ingredientDetails {
@@ -320,6 +323,7 @@ export const DUPLICATE_CLIENT_PLAN = gql`
         uuid
         position
         mealTag
+        time
         name
         image
         ingredientDetails {
@@ -416,6 +420,7 @@ export const DELETE_CLIENT_PLAN = gql`
         uuid
         position
         mealTag
+        time
         name
         ingredientDetails {
           ingredientType

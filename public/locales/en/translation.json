@@ -90,6 +90,7 @@
     "titles":{
       "programs":"Programs",
       "mealTag":"Meal",
+      "time":"Time",
       "addFodd":"All food",
       "cookingInstructions":"Instrucctions",
       "importMeal":"Import meal"

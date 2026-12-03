@@ -4,6 +4,7 @@ import { MealImageSources } from 'src/shared/Consts';
 export type MealBasicInfo = {
   position: number;
   mealTag: string;
+  time: string;
   name: string;
   image?: File | string | null;
   imageSource?: MealImageSources;

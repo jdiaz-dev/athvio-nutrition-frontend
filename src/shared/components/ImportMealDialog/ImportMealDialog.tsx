@@ -6,7 +6,7 @@ import CloseDialogIcon from 'src/shared/components/CloseDialogIcon';
 import DatabaseSelector from 'src/shared/components/databaseSelector/DatabaseSelector';
 import { useNutritionalMeal } from 'src/modules/professionals/nutritional-meals/adapters/out/NutritionalMealActions';
 import { AuthContext } from 'src/modules/auth/auth/adapters/in/context/AuthContext';
-import { DatabasesEnum, defaultMealTagKey, NutritionalMealDatabasesEnum } from 'src/shared/Consts';
+import { DatabasesEnum, defaultMealTagKey, defaultMealTime, NutritionalMealDatabasesEnum } from 'src/shared/Consts';
 import { ReduxStates } from 'src/shared/types/types';
 import { CurrentModuleContext } from 'src/shared/context/CurrentModuleContext';
 import { useMealBasicInfoSlicers } from 'src/shared/hooks/useMealBasicInfoSlicers';
@@ -42,11 +42,12 @@ function ImportMealDialog({
   const dispatch = useDispatch();
   const [database, setDatabase] = useState(NutritionalMealDatabasesEnum.ALL as string);
   const [closeIconDialog, setCloseIconDialog] = useState(true);
-  const [{ position, mealTag, name, image, imageSource, ingredientDetails, cookingInstructions, macros }, setImportedMeal] = useState<Meal>(
+  const [{ position, mealTag, time, name, image, imageSource, ingredientDetails, cookingInstructions, macros }, setImportedMeal] = useState<Meal>(
     {
       uuid: '',
       position: -1,
       mealTag: '',
+      time: defaultMealTime,
       name: '',
       image: null,
       ingredientDetails: [],
@@ -63,7 +64,7 @@ function ImportMealDialog({
     closeImportMealHandler();
   };
   const importMealHandler = () => {
-    dispatch(acceptNewMealBasicInfo({ position, mealTag, name, image, imageSource }));
+    dispatch(acceptNewMealBasicInfo({ position, mealTag, time, name, image, imageSource }));
     dispatch(acceptNewMealDetail({ uuid: mealDetailsState.uuid, ingredientDetails, cookingInstructions, macros }));
     closeImportMealHandler();
   };
@@ -90,7 +91,7 @@ function ImportMealDialog({
   useEffect(() => {
     if (choosedWord) {
       const res = mealsState?.data.find((item) => item.name === searchWords[0]) as NutritionalMealBody;
-      setImportedMeal({ ...res, position: -1, mealTag: t(defaultMealTagKey as any) });
+      setImportedMeal({ ...res, position: -1, mealTag: t(defaultMealTagKey as any), time: defaultMealTime });
     }
   }, [choosedWord]);
 

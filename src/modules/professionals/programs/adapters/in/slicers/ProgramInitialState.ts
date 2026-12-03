@@ -1,4 +1,4 @@
-import { defaultMealTagKey } from 'src/shared/Consts';
+import { defaultMealTagKey, defaultMealTime } from 'src/shared/Consts';
 import { ProgramInitialState } from 'src/modules/professionals/programs/adapters/out/program.types';
 
 export const programInitialState: ProgramInitialState = {
@@ -20,6 +20,7 @@ export const programInitialState: ProgramInitialState = {
   mealBasicInfo: {
     position: 0,
     mealTag: defaultMealTagKey,
+    time: defaultMealTime,
     name: 'Nombre de la comida',
   },
   mealDetails: {

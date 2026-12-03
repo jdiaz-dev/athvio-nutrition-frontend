@@ -9,6 +9,7 @@ export const ASSIGN_PROGRAM = gql`
         uuid
         position
         mealTag
+        time
         name
         ingredientDetails {
           ingredientType

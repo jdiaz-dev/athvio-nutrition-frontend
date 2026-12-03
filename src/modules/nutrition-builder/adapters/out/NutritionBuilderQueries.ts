@@ -24,6 +24,7 @@ export const GENERATE_NUTRITIONAL_PLAN_FOR_PATIENT = gql`
       assignedDate
       meals {
         mealTag
+        time
         name
         ingredientDetails {
           ingredientType
@@ -115,6 +116,7 @@ export const GENERATE_NATURAL_PROTOCOL = gql`
       assignedDate
       meals {
         mealTag
+        time
         name
         ingredientDetails {
           ingredientType

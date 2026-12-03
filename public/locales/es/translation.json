@@ -91,6 +91,7 @@
     "titles":{
       "programs":"Programas",
       "mealTag":"Comida",
+      "time":"Hora",
       "addFodd":"Agregar alimento",
       "cookingInstructions":"Instrucciones",
       "importMeal":"Importar comida"

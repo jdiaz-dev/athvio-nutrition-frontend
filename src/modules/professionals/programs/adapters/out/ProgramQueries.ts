@@ -20,6 +20,7 @@ export const CREATE_PROGRAM = gql`
           uuid
           position
           mealTag
+          time
           name
           ingredientDetails {
             ingredientType
@@ -125,6 +126,7 @@ export const GET_PROGRAM = gql`
           uuid
           position
           mealTag
+          time
           name
           image
           ingredientDetails {
@@ -258,6 +260,7 @@ export const UPDATE_PROGRAM = gql`
           uuid
           position
           mealTag
+          time
           name
           ingredientDetails {
             ingredientType
@@ -363,6 +366,7 @@ export const DUPLICATE_PROGRAM = gql`
           uuid
           position
           mealTag
+          time
           name
           ingredientDetails {
             ingredientType
@@ -468,6 +472,7 @@ export const DELETE_PROGRAM = gql`
           uuid
           position
           mealTag
+          time
           name
           ingredientDetails {
             ingredientType

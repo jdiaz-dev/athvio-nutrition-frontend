@@ -7,6 +7,7 @@ export const baseWeek = 1;
 export const temporalId = 'temporalId';
 
 export const defaultMealTagKey = i18n.t('mealBuilder.mealTags.breakfast');
+export const defaultMealTime = '08:00';
 export const mealTagKeyList = [
   'mealBuilder.mealTags.drink',
   'mealBuilder.mealTags.infusion',
