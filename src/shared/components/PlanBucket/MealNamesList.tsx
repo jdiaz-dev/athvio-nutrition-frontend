@@ -1,5 +1,5 @@
 import React from 'react';
-import { List, ListItemText, useTheme } from '@mui/material';
+import { alpha, List, ListItemText, useTheme } from '@mui/material';
 import { Meal } from 'src/shared/components/PlanDetailDialog/Meal.types';
 
 function MealNamesList({ meals, handler }: { meals: Meal[]; handler: () => void }) {
@@ -16,6 +16,19 @@ function MealNamesList({ meals, handler }: { meals: Meal[]; handler: () => void 
             }}
             primary={
               <div>
+                {meal.time && (
+                  <span
+                    style={{
+                      marginRight: '8px',
+                      padding: '1px 6px',
+                      borderRadius: '4px',
+                      color: theme.palette.primary.dark,
+                      backgroundColor: alpha(theme.palette.primary.main, 0.12),
+                    }}
+                  >
+                    {meal.time}
+                  </span>
+                )}
                 <span style={{ fontWeight: 'bold', fontStyle: 'italic', color: theme.palette.primary.dark }}>{meal.mealTag}</span>
                 <span style={{ margin: '0 8px' }}>:</span>
                 <span>{meal.name}</span>
