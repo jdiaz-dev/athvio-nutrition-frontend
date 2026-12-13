@@ -13,11 +13,13 @@ function FocusedQuestionsEditor({
   focusedQuestions,
   focusedAnswers,
   onChange,
+  highlighted = false,
 }: {
   optionName: string;
   focusedQuestions: FocusedQuestion[];
   focusedAnswers: FocusedQuestionAnswer[] | undefined;
   onChange: (focusedAnswers: FocusedQuestionAnswer[]) => void;
+  highlighted?: boolean;
 }) {
   const answerOf = (focusedQuestion: FocusedQuestion): PrimitiveAnswer | undefined =>
     focusedAnswers?.find((item) => item.professionalFocusedQuestion === focusedQuestion.uuid)?.answer;
@@ -27,7 +29,26 @@ function FocusedQuestionsEditor({
 
   return (
     <Box style={{ marginTop: 8, paddingLeft: 12, borderLeft: '2px solid #e0e0e0' }}>
-      <Typography variant="subtitle2">{optionName}</Typography>
+      <Typography
+        variant="subtitle2"
+        sx={
+          highlighted
+            ? {
+                display: 'inline-block',
+                px: 1,
+                py: 0.25,
+                bgcolor: 'primary.lighter',
+                color: 'primary.dark',
+                border: '1px solid',
+                borderColor: 'primary.light',
+                borderRadius: 1,
+                fontWeight: 600,
+              }
+            : undefined
+        }
+      >
+        {optionName}
+      </Typography>
       {focusedQuestions.map((focusedQuestion) => (
         <Box key={focusedQuestion.uuid} style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
           <Typography variant="body2" style={{ width: '55%' }} title={focusedQuestion.associatedQuestion}>

@@ -17,6 +17,16 @@ export const BOOLEAN_OPTIONS = [
 
 export const placeholderSpan = (text: string) => <span style={{ opacity: 0.4, fontStyle: 'italic' }}>{text}</span>;
 
+const normalizeText = (value: string): string =>
+  (value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
+export const isPathologicalSuspicionField = (fieldName: string): boolean =>
+  normalizeText(fieldName).startsWith('sospechas patologicas');
+
 export const splitCsv = (value: string): string[] =>
   (value ?? '')
     .split(',')

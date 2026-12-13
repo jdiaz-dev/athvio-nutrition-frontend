@@ -22,6 +22,7 @@ function QuestionaryDetailAnswerEditor({
   sliceUpdater,
   optionType,
   options,
+  highlightItems = false,
 }: {
   questionaryDetail: string;
   fieldKey: string;
@@ -30,6 +31,7 @@ function QuestionaryDetailAnswerEditor({
   sliceUpdater: ActionCreatorWithPayload<any>;
   optionType: OptionType;
   options?: Option[] | undefined;
+  highlightItems?: boolean;
 }) {
   const dispatch = useDispatch();
   const [value, setValue] = useState(fieldValue);
@@ -51,6 +53,7 @@ function QuestionaryDetailAnswerEditor({
           options={options ?? []}
           placeHolder={placeHolder}
           onChange={commit}
+          highlightItems={highlightItems}
         />
       ) : (
         <PrimitiveAnswerEditor

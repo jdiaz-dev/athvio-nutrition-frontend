@@ -16,11 +16,13 @@ function MultipleSelectorAnswerEditor({
   options,
   placeHolder,
   onChange,
+  highlightItems = false,
 }: {
   items: MultipleSelectorAnswerItem[];
   options: Option[];
   placeHolder: string;
   onChange: (items: MultipleSelectorAnswerItem[]) => void;
+  highlightItems?: boolean;
 }) {
   const selected = items.map((item) => item.name);
 
@@ -61,6 +63,7 @@ function MultipleSelectorAnswerEditor({
             focusedQuestions={enabledFocusedQuestions}
             focusedAnswers={item.focusedQuestions}
             onChange={(focusedAnswers) => focusedAnswersHandler(item.name, focusedAnswers)}
+            highlighted={highlightItems}
           />
         );
       })}

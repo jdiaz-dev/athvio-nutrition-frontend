@@ -4,6 +4,7 @@ import { PatientQuestionaryDetail } from 'src/modules/patients/patient-console/p
 import QuestionaryDetailFieldEditor from 'src/modules/patients/patient-console/patient-questionaries/adapters/in/components/QuestionaryDetailFieldEditor';
 import * as PatientQuestionarySlice from 'src/modules/patients/patient-console/patient-questionaries/adapters/in/slicers/PatientQuestionarySlice';
 import QuestionaryDetailAnswerEditor from 'src/modules/patients/patient-console/patient-questionaries/adapters/in/components/QuestionaryDetailAnswerEditor';
+import { isPathologicalSuspicionField } from 'src/modules/patients/patient-console/patient-questionaries/adapters/in/components/answer-editors/answerEditorHelpers';
 
 function PatientQuestionaryDetailItem({ questionaryDetail }: { questionaryDetail: PatientQuestionaryDetail }) {
   return (
@@ -18,6 +19,7 @@ function PatientQuestionaryDetailItem({ questionaryDetail }: { questionaryDetail
         fieldValue={questionaryDetail.answer}
         optionType={questionaryDetail.optionType}
         options={questionaryDetail.options}
+        highlightItems={isPathologicalSuspicionField(questionaryDetail.fieldName)}
       />
       <Divider orientation="vertical" flexItem />
       <QuestionaryDetailFieldEditor
